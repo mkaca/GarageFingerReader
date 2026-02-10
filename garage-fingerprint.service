@@ -1,0 +1,17 @@
+[Unit]
+Description=Garage Fingerprint -> Relay Trigger
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/garage_fingerprint
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/home/pi/garage_fingerprint/venv/bin/python /home/pi/garage_fingerprint/fingerprint_relay.py
+Restart=on-failure
+RestartSec=2
+# If you use /dev/serial0, make sure the serial console is disabled and UART enabled.
+
+[Install]
+WantedBy=multi-user.target
